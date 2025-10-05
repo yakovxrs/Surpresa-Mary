@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Surpresa para Mary 💖</title>
+  <style>
+    body {
+      background-color: #ffe4e1;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      color: #ff69b4;
+      transition: all 0.5s ease;
+    }
+    h1 {
+      font-size: 2.5em;
+    }
+    #helloKitty {
+      display: none;
+      margin-top: 20px;
+    }
+    audio {
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="mensagem">Prepare-se para uma surpresa, Mary! ❤️</h1>
+  <img id="helloKitty" src="https://i.pinimg.com/originals/47/9e/6b/479e6b2dbe1a657c14f9e5a5ff8c1d3d.png" alt="Hello Kitty" width="200">
+  <audio id="musica" controls autoplay>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <script>
+    const mensagens = [
+      "Prepare-se para uma surpresa, Mary! ❤️",
+      "Continue, você está indo muito bem! 💕",
+      "Mais um passo, Mary! 🌸",
+      "Você está quase chegando! 💖",
+      "Passo 5/10… continue! 🌷",
+      "Você está indo super bem, Mary! 💕",
+      "Mais alguns passos… você consegue! 🌸",
+      "Está quase lá! 💖 Só mais alguns passos…",
+      "Último passo, Mary! 🌷 Prepare-se para a surpresa! 💕",
+      "Eu te amo Mary! 🌸💖"
+    ];
+
+    let indice = 0;
+    const mensagemElement = document.getElementById('mensagem');
+    const kitty = document.getElementById('helloKitty');
+    const musica = document.getElementById('musica');
+
+    const intervalo = setInterval(() => {
+      if (indice < mensagens.length) {
+        mensagemElement.textContent = mensagens[indice];
+        indice++;
+      } else {
+        clearInterval(intervalo);
+        mensagemElement.style.fontSize = "3em";
+        kitty.style.display = "block";
+        musica.style.display = "block";
+      }
+    }, 2000);
+  </script>
+</body>
+</html>
